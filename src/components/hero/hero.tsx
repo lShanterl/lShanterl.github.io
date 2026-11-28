@@ -74,7 +74,7 @@ function useTerminal() {
   return { lines, busy }
 }
 
-const PILL_TAGS = ['C++', 'Rust', 'Embedded', 'Graphics', 'Game Dev']
+const PILL_TAGS = ['C++', 'Rust', 'Python', 'Firmware', 'Games', 'Software']
 
 export default function Hero() {
   const { lines, busy } = useTerminal()
@@ -121,15 +121,6 @@ export default function Hero() {
 
       <div className="hero-inner">
         <div className="hero-text">
-
-          <motion.p
-            className="hero-eyebrow"
-            initial={{ opacity: 0, x: -32 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-          >
-            PORTFOLIO — {new Date().getFullYear()}
-          </motion.p>
 
           <motion.h1
             className="hero-name"

@@ -20,13 +20,12 @@ const CATEGORIES: { title: string; importStr: string; skills: Skill[] }[] = [
   },
   {
     title: 'Graphics & Game Dev',
-    importStr: "import { opengl, unity, godot, unreal, blender } from '@shanter/gamedev'",
+    importStr: "import { opengl, unity, godot, unreal } from '@shanter/gamedev'",
     skills: [
       { name: 'OpenGL',        img: './opengl.svg'  },
       { name: 'Unity',         img: './unity.svg'   },
       { name: 'Godot',         img: './godot.svg'   },
       { name: 'Unreal Engine', img: './unreal.svg'  },
-      { name: 'Blender',       img: './blender.svg' },
     ],
   },
   {
@@ -112,8 +111,8 @@ export default function Skills() {
         >
           <span className="banner-eyebrow">#define FOCUS</span>
           <p className="banner-text">
-            Writing deterministic, low-overhead code by eliminating heavy runtimes and minimizing cache misses via data-oriented design.
-            I focus on bridging the gap between strict hardware constraints and software execution to keep critical systems stable.
+            C++ and Rust are where I'm most at home, with Python, TypeScript and Kotlin around them. I move between firmware, game engines and software,
+             and I like knowing what's happening underneath whichever one I'm working on.
           </p>
         </motion.div>
 

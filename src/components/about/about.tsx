@@ -13,7 +13,7 @@ const STATS = [
 
 const INTERESTS = [
   'Embedded Systems', 'Game Dev', "3D Graphics",
-  'Volleyball', 'Science', "Debugging Complexity"
+  'Volleyball', 'Science', "Space"
 ]
 
 interface Job {
@@ -26,6 +26,18 @@ interface Job {
 }
 
 const EXPERIENCES: Job[] = [
+    {
+    id: 'agh-space-systems',
+    role: 'Embedded Systems Engineer',
+    firm: 'AGH Space Systems',
+    duration: 'November 2026 - Currently',
+    startDate: '2026-11',
+    description: (
+      <>
+        Engineering space systems solutions for the rover team.
+      </>
+    )
+  },
   {
     id: 'dt-poland',
     role: 'Software & QA Intern',
@@ -190,7 +202,7 @@ export default function About() {
             custom={0.15}
             whileHover={{ borderColor: 'rgba(255, 160, 87, 0.35)', transition: { duration: 0.2 } }}
           >
-            <p className="card-comment-tag">/** commercial experience **/</p>
+            <p className="card-comment-tag">/** experience **/</p>
             <div className="experience-list">
               {sortedExperiences.map((job, index) => (
                 <ExperienceItem key={job.id} job={job} index={index} />
