@@ -1,5 +1,3 @@
-@import url('../variables.css');
-
 .about-layout-container {
   width: clamp(90%, 65vw, 1200px);
   margin: 0 auto;
@@ -43,6 +41,12 @@
   flex-direction: column;
   gap: 24px;
 }
+.about-top-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
 .about-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -50,6 +54,49 @@
   padding: 32px;
   width: 100%; 
   box-sizing: border-box;
+}
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.education-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.education-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.edu-school {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.edu-duration {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--purple-light);
+  white-space: nowrap;
+}
+.edu-degree {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.edu-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 .about-card.span-full {
   grid-column: span 2;
@@ -137,6 +184,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.approach-interests {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
 .interest-pill {
   padding: 6px 14px;
   font-family: var(--font-mono);
@@ -157,6 +209,12 @@
   }
   .about-card.span-full { 
     grid-column: span 1; 
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .about-top-row {
+    grid-template-columns: 1fr;
   }
 }
 

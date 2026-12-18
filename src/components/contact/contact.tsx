@@ -1,6 +1,7 @@
 import './contact.css'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import { SiLeetcode } from 'react-icons/si'
 import { fadeUp } from '../../utils/animations'
 import { showToast } from '../../hooks/useToast'
 
@@ -26,12 +27,6 @@ const CheckIcon = () => (
     <polyline points="20 6 9 17 4 12" />
   </svg>
 )
-const LeetCodeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="15 4 5 12 15 20"></polyline>
-    <line x1="12" y1="12" x2="20" y2="12"></line>
-  </svg>
-)
 const ResumeIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18" strokeLinecap="round" strokeLinejoin="round">
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -41,23 +36,6 @@ const ResumeIcon = () => (
     <polyline points="10 9 9 9 8 9"></polyline>
   </svg>
 )
-
-function useLocalTime() {
-  const [time, setTime] = useState('')
-  useEffect(() => {
-    const update = () =>
-      setTime(new Date().toLocaleTimeString('en-GB', {
-        timeZone: 'Europe/Warsaw',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      }))
-    update()
-    const id = setInterval(update, 1000)
-    return () => clearInterval(id)
-  }, [])
-  return time
-}
 
 type FormState = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -69,25 +47,29 @@ interface FormFields {
 
 const SUCCESS_LINES = [
   '> connecting to shanter@dev...',
-  '> authenticating...',
   '> message queued ✓',
-  '> transmission complete.',
-  '> expect a reply within 24h.',
+  '> sent. thanks for reaching out.',
 ]
 
 function SuccessTerminal() {
   const [visibleLines, setVisibleLines] = useState<string[]>([])
 
   useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = []
     let i = 0
     const tick = () => {
       if (i < SUCCESS_LINES.length) {
-        setVisibleLines(prev => [...prev, SUCCESS_LINES[i]])
+        const line = SUCCESS_LINES[i]
+        setVisibleLines(prev => [...prev, line])
         i++
-        setTimeout(tick, i === 1 ? 120 : 200 + Math.random() * 120)
+        timers.push(setTimeout(tick, i === 1 ? 120 : 200 + Math.random() * 120))
       }
     }
-    setTimeout(tick, 100)
+    timers.push(setTimeout(tick, 100))
+    return () => {
+      timers.forEach(clearTimeout)
+      setVisibleLines([])
+    }
   }, [])
 
   return (
@@ -136,7 +118,6 @@ export default function Contact() {
   const [fields, setFields] = useState<FormFields>({ name: '', email: '', message: '' })
   const [formState, setFormState] = useState<FormState>('idle')
   const [emailCopied, setEmailCopied] = useState(false)
-  const localTime = useLocalTime()
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFields(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -231,7 +212,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     className="cf-input"
-                    placeholder="recruiter@company.io"
+                    placeholder="you@example.com"
                     value={fields.email}
                     onChange={handleChange}
                     disabled={isDisabled}
@@ -267,7 +248,7 @@ export default function Contact() {
                   >
                     {formState === 'sending' && <span className="cf-spinner" />}
                     {formState === 'error'
-                      ? '✗ failed — retry'
+                      ? '✗ failed - retry'
                       : formState === 'sending'
                       ? 'transmitting...'
                       : './send_message'}
@@ -294,26 +275,26 @@ export default function Contact() {
             <span className="cip-comment">/** current_status **/</span>
             <div className="cip-status-row">
               <span className="cip-status-dot" />
-              <span className="cip-status-text">available for work</span>
+              <span className="cip-status-text">open to internships &amp; junior roles</span>
             </div>
             <div className="cip-meta-row">
               <span className="cip-meta-key">location</span>
               <span className="cip-meta-val">Kraków, PL</span>
             </div>
             <div className="cip-meta-row">
-              <span className="cip-meta-key">local_time</span>
-              <span className="cip-meta-val cip-mono">{localTime}</span>
+              <span className="cip-meta-key">university</span>
+              <span className="cip-meta-val">AGH (Embedded CS)</span>
             </div>
             <div className="cip-meta-row">
-              <span className="cip-meta-key">response_sla</span>
-              <span className="cip-meta-val">{'< 24h'}</span>
+              <span className="cip-meta-key">team</span>
+              <span className="cip-meta-val">AGH Space Systems</span>
             </div>
           </div>
 
           <div className="cip-block">
             <span className="cip-comment">/** open_to **/</span>
             <div className="cip-pill-row">
-              {['Embedded roles', 'Interesting opportunities', 'Systems dev', 'Game engine work', 'Remote / hybrid'].map(tag => (
+              {['Embedded & Firmware', 'Software Engineering', 'AI / ML & Robotics', 'Remote / Hybrid / On-site', 'Internships & Junior Roles'].map(tag => (
                 <span className="cip-pill" key={tag}>{tag}</span>
               ))}
             </div>
@@ -353,7 +334,7 @@ export default function Contact() {
                 <span className="csb-arrow">↗</span>
               </a>
               <a className="cip-social-btn" href="https://leetcode.com/u/Shanter/" target="_blank" rel="noreferrer">
-                <LeetCodeIcon />
+                <SiLeetcode size={18} />
                 <div className="csb-text">
                   <span className="csb-label">LeetCode</span>
                   <span className="csb-sub">Shanter</span>

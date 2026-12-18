@@ -6,21 +6,22 @@ import type { Variants } from 'framer-motion'
 type DomainCategory = 'All' | 'Games' | 'Systems' | 'Web & Mobile'
 
 type Project = {
-  name:        string
-  filename:    string
-  langColor:   string
-  description: string
-  detail?:     string
-  image:       string
-  imgPosition?: string
-  link?:       string
-  tags:        string[]
-  languages:   string[]
-  domain:      DomainCategory
-  size:        'featured' | 'wide' | 'normal'
-  role?:       string
-  metric?:     { label: string; value: string }
-  year:        string 
+  name:          string
+  filename:      string
+  langColor:     string
+  description:   string
+  detail?:       string
+  image:         string
+  imgPosition?:  string
+  link?:         string
+  privateLabel?: string
+  tags:          string[]
+  languages:     string[]
+  domain:        DomainCategory
+  size:          'featured' | 'wide' | 'normal'
+  role?:         string
+  metric?:       { label: string; value: string }
+  year:          string 
 }
 
 const PROJECTS: Project[] = [
@@ -30,7 +31,7 @@ const PROJECTS: Project[] = [
     langColor:   "#A8B5C2",
     description: "Top-down roguelike game made with a friend in 48 hours for 2022 GMTK Game Jam.",
     detail:      "Player roll dice to determine their gun, ammo type and armor. The catch is that your equipment changes after the 3 dice roll and it happens every 5 seconds.",
-    image:       "./dice_fighter.jpg",
+    image:       "./dice_fighter.webp",
     imgPosition: "center",
     link:        "https://ghemyn.itch.io/dice-fighter",
     tags:        ["Unity", "Game Jam", "2D"],
@@ -47,11 +48,11 @@ const PROJECTS: Project[] = [
     langColor:   "#dea584",
     description: "An end-to-end, Wi-Fi-enabled LED matrix ecosystem powered by Raspberry Pi Pico W.",
     detail:      "A complete hardware-software solution built with asynchronous Rust (Embassy). Features a desktop suite for real-time animation design, persistent sequence storage in the Pico's flash memory, and a dynamic current-limiting algorithm to safely drive power-hungry WS2812 LEDs.",
-    image:       "./pico_matrix.png",
+    image:       "./pico_matrix.webp",
     imgPosition: "center",
     link:        "https://github.com/lShanterl/pico-matrix-studio",
     tags:        ["Embedded Rust", "Wi-Fi", "Hardware"],
-    languages:   ["Rust","Typescript","Tauri"],
+    languages:   ["Rust", "TypeScript", "Tauri"],
     domain:      "Systems",
     size:        "featured",
     role:        "Embedded & full-stack engineer",
@@ -64,7 +65,7 @@ const PROJECTS: Project[] = [
     langColor:   '#2d9951',
     description: 'Complete Chip-8 emulator in C++ with an SDL2 frontend. Passes all standard test ROMs.',
     detail:      'Implements all 35 opcodes including the ambiguous shift and load behaviours, with a config flag to toggle between original COSMAC VIP and CHIP-48 behaviour.',
-    image:       './chip8.png',
+    image:       './chip8.webp',
     imgPosition: 'center',
     link:        'https://github.com/lShanterl/chip8_emulator',
     tags:        ['SDL2', 'Low-Level', 'Emulation'],
@@ -79,34 +80,34 @@ const PROJECTS: Project[] = [
     name:        'Lucario Engine',
     filename:    'voxel_world.rs',
     langColor:   '#e07639',
-    description: 'Procedural voxel world engine in Rust with a custom Vulkan renderer, greedy meshing, and multi-threaded chunk generation.',
-    detail:      'Greedy meshing collapses coplanar faces into single quads, cutting draw calls dramatically. Chunks generate on a thread pool; distance fog hides pop-in so the world feels infinite.',
-    image:       './lucario_engine.png',
+    description: 'Cross-platform voxel engine in Rust & wgpu (WebGPU/WASM-ready) with chunked streaming, procedural terrain, and greedy meshing.',
+    detail:      'Generates terrain using multi-layered Perlin noise with domain warping. Custom greedy meshing renderer cuts vertex count per chunk (32×32×64) from ~393,000 down to a few hundred/thousand (>99% optimization).',
+    image:       './lucario_engine.webp',
     imgPosition: 'center',
     link:        'https://github.com/lShanterl/LucarioEngine',
-    tags:        ['Vulkan API', 'Voxel Engine', 'Multithreading'],
+    tags:        ['wgpu', 'Voxel Engine', 'Multithreading'],
     languages:   ['Rust'],
     domain:      'Systems',
     size:        'featured',
     role:        'Engine architect',
-    metric:      { label: 'Mesh batching', value: 'Greedy algo' },
-    year:        '2025–present',
+    metric:      { label: 'Vertex reduction', value: '>99% (393k→~1.5k)' },
+    year:        '2025-present',
   },
   {
     name:        'Raspberry Pico Console',
     filename:    'pico_console.c',
     langColor:   '#A8B5C2',
-    description: 'Bare-metal DIY retro console on RP2040. Custom state matrix loader, low-latency display buffer routines, and live 2.5D maze rendering.',
-    detail:      'No OS, no HAL - direct register writes for display, input, and audio. The 2.5D renderer uses raycasting inspired by early Wolfenstein, rewritten for the Pico\'s architecture. PCB made by a friend of mine.',
-    image:       './shamino_console.jpg',
+    description: 'Handheld gaming console on RP2040 with ST7735 display, custom 2nd-rev PCB, and modular C/C++ game engine (Flappy Bird, 2.5D maze).',
+    detail:      'No OS, no HAL - direct register writes and low-latency display buffer routines sustaining 30-120 FPS. Architecture lets new games be added via a single configuration entry without touching the core engine.',
+    image:       './shamino_console.webp',
     imgPosition: 'center',        
     tags:        ['Hardware', 'Bare-Metal', 'Custom PCB'],
     languages:   ['C++'],
     domain:      'Systems',
     size:        'featured',
     role:        'Hardware & firmware engineer',
-    metric:      { label: 'Modularity', value: 'High' },
-    year:        '2024–2025',
+    metric:      { label: 'Frame rate', value: '30-120 FPS' },
+    year:        '2024-2025',
     link: 'https://github.com/lShanterl/PicoConsole'
   },
 
@@ -115,7 +116,7 @@ const PROJECTS: Project[] = [
   //   filename:    'rts.cpp',
   //   langColor:   '#3A7BD5',
   //   description: 'Unreal Engine 5 RTS with procedural map generation and village-building mechanics.',
-  //   detail:      'Procedural terrain uses a layered noise approach with biome blending. The village-building system is data-driven — buildings declare their resource needs and the AI queues construction accordingly.',
+  //   detail:      'Procedural terrain uses a layered noise approach with biome blending. The village-building system is data-driven - buildings declare their resource needs and the AI queues construction accordingly.',
   //   image:       './image2.png',
   //   imgPosition: 'center',
   //   languages:   ['C++'],
@@ -132,7 +133,7 @@ const PROJECTS: Project[] = [
     langColor:   "#145a83",
     description: "A secure, multi-peer WebRTC file broadcasting network.",
     detail:      "A real-time, peer-to-peer file sharing dashboard using WebRTC Data Channels and Fastify WebSockets. Features dynamic multi-file routing, isolated binary streaming to prevent buffer collisions during concurrent guest downloads.",
-    image:       "./code_drop.png",
+    image:       "./code_drop.webp",
     imgPosition: "center",
     link:        "https://github.com/lShanterl/CodeDrop",
     tags:        ["P2P Network", "WebSockets"],
@@ -143,20 +144,21 @@ const PROJECTS: Project[] = [
     metric:      { label: "Architecture", value: "Decentralized P2P" },
     year:        "2026",
   },
-    {
+  {
     name:        'Stocktaking App',
     filename:    'stocktaking.kt',
     langColor:   '#F18E33',
-    description: 'Android inventory management app deployed at a local hospital. Replaced a paper-based process, reducing transcription errors.',
-    detail:      'Built end-to-end solo - from the Android UI to the local data layer. The hospital adopted it and continued development, which made the impact very tangible.',
-    image:       './stocktaking-app.png',
-    imgPosition: 'top',        
+    description: 'Android inventory app deployed at a local hospital. Replaced outdated barcode scanners and manual Excel entry, cutting registration time from ~1 min to a few seconds.',
+    detail:      'Built end-to-end after gathering requirements directly from hospital staff - from barcode scanning UI to local inventory editing across hundreds of medical devices.',
+    image:       './stocktaking-app.webp',
+    imgPosition: 'top',
+    privateLabel: 'private · deployed',
     tags:        ['Android SDK', 'Healthcare', 'B2B'],
     languages:   ['Kotlin'],
     domain:      'Web & Mobile',
     size:        'normal',
     role:        'Full-stack Android dev',
-    metric:      { label: 'Deployed at', value: 'hospital' },
+    metric:      { label: 'Registration', value: '~1 min → secs' },
     year:        '2024',
   },
   {
@@ -165,7 +167,7 @@ const PROJECTS: Project[] = [
     langColor:   '#478CBF',
     description: 'GMTK 2024 game-jam entry. Use a planet-sized gravity cannon to collect canisters. Built and shipped in 96 hours.',
     detail:      'The theme was "built to scale" - the main goal was to reach a space station by adjusting adjacent planet\' gravity fields. The name comes from an actual gravity assist maneuver, which slingshots a spacecraft by using a planet\'s gravity.',
-    image:       './gravity_assist.png',
+    image:       './gravity_assist.webp',
     imgPosition: 'center',
     tags:        ['Godot', 'Game Jam', '2D'],
     languages:   ['GDScript'],
@@ -181,7 +183,7 @@ const PROJECTS: Project[] = [
     langColor:   '#F18E33',
     description: 'Classic 2048 in C++ with OpenGL rendering. Focused on clean state management and smooth tile animations.',
     detail:      'All game logic is modelled as pure state transitions with no side effects, making it trivially testable. Tile merge animations interpolate in screen-space over the render loop.',
-    image:       './2048.png',
+    image:       './2048.webp',
     imgPosition: 'center',
     languages:   ['C++'],
     domain:      'Games',
@@ -196,17 +198,17 @@ const PROJECTS: Project[] = [
     name:        '3D Model Inspector',
     filename:    'model_inspector.cpp',
     langColor:   '#659AD2',
-    description: 'Custom OBJ parser with PBR shading, shadow mapping, and a fully hand-rolled shader pipeline - no asset libraries.',
-    detail:      'Every vertex, normal, and face is read by hand. Working this close to the metal taught me more about the graphics stack than any tutorial - one of my first serious C++ projects.',
-    image:       './image1.png',
+    description: 'Low-level 3D model inspector in C++/OpenGL with a custom zero-dependency .obj parser, Phong/Blinn-Phong lighting, and real-time matrix controls.',
+    detail:      'Built without external asset libraries and optimized for fast memory allocation. Includes a custom rendering pipeline with dynamic lighting and an interactive GUI for transformation matrices.',
+    image:       './image1.webp',
     imgPosition: 'center',
-    tags:        ['OpenGL', 'PBR Shaders', '3D Graphics'],
+    tags:        ['OpenGL', 'Blinn-Phong', '3D Graphics'],
     languages:   ['C++'],
     domain:      'Systems',
     size:        'featured',
     role:        'Solo architect & renderer',
-    metric:      { label: 'Shader pipeline', value: '100% custom' },
-    year:        '2022–2023',
+    metric:      { label: 'OBJ parser', value: 'Zero-dep custom' },
+    year:        '2022-2023',
     link:        'https://github.com/lShanterl/3D-Model-Inspector'
   },
   {
@@ -215,7 +217,7 @@ const PROJECTS: Project[] = [
     langColor:   '#8892BF',
     description: 'Cinema website with admin panel, seat reservation, and movie management on a PHP/MySQL stack.',
     detail:      'Website allows users to view showtimes, reserve seats, and browse movie details. Admin panel supports adding/editing movies, managing showtimes, and viewing reservations.',
-    image:       './flowspark.png',
+    image:       './flowspark.webp',
     imgPosition: 'top',
     languages:   ['PHP'],
     domain:      'Web & Mobile',
@@ -367,11 +369,13 @@ function ProjectCard({ p }: { p: Project }) {
         <span className="std-spacer" />
         <div className="std-tab-right">
           <span className="std-year">{p.year}</span>
-          {p.link && (
+          {p.link ? (
             <a className="std-link" href={p.link} target="_blank" rel="noreferrer">
               source ↗
             </a>
-          )}
+          ) : p.privateLabel ? (
+            <span className="std-private">{p.privateLabel}</span>
+          ) : null}
         </div>
       </div>
 
@@ -436,18 +440,26 @@ export default function Projects() {
   const [activeDomain, setActiveDomain] = useState<DomainCategory>('All')
   const [activeLang,   setActiveLang]   = useState<string>('All')
 
-  const availableLanguages = ['All', ...Array.from(
-    new Set(PROJECTS.flatMap(p => p.languages))
-  ).filter(l => !HIDDEN_FILTERS.has(l.toLowerCase()))]
+  const langMap = new Map<string, string>()
+  PROJECTS.forEach(p => {
+    p.languages.forEach(l => {
+      const key = l.toLowerCase()
+      if (!HIDDEN_FILTERS.has(key) && !langMap.has(key)) {
+        langMap.set(key, l)
+      }
+    })
+  })
+  const availableLanguages = ['All', ...Array.from(langMap.values())]
 
   const filteredSortedProjects = PROJECTS.filter(p => {
     const matchesDomain = activeDomain === 'All' || p.domain === activeDomain
-    const matchesLang   = activeLang   === 'All' || p.languages.includes(activeLang)
+    const matchesLang   = activeLang   === 'All' || p.languages.some(l => l.toLowerCase() === activeLang.toLowerCase())
     return matchesDomain && matchesLang
   }).sort((a, b) => getStartYear(b.year) - getStartYear(a.year))
 
   const featuredProjects = filteredSortedProjects.filter(p => p.size === 'featured')
   const normalProjects   = filteredSortedProjects.filter(p => p.size !== 'featured')
+  const isUnfiltered     = activeDomain === 'All' && activeLang === 'All'
 
   return (
     <section className="projects-section" id="projects">
@@ -477,7 +489,8 @@ export default function Projects() {
         <nav className="filter-row filter-row--sub" aria-label="Language">
           {availableLanguages.map(lang => {
             const has = PROJECTS.some(p =>
-              (activeDomain === 'All' || p.domain === activeDomain) && p.languages.includes(lang)
+              (activeDomain === 'All' || p.domain === activeDomain) &&
+              p.languages.some(l => l.toLowerCase() === lang.toLowerCase())
             )
             if (!has && lang !== 'All') return null
             return (
@@ -516,7 +529,7 @@ export default function Projects() {
             <ProjectCard key={p.name} p={p} />
           ))}
 
-          {activeDomain === 'All' && activeLang === 'All' && (
+          {isUnfiltered && (
             <motion.div
               key="future"
               className="pcard-std pcard-future"

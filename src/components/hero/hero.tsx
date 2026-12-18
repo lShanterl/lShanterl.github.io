@@ -7,12 +7,12 @@ type TLine =
   | { kind: 'out';  text: string; success?: boolean }
 
 const SCRIPT: TLine[] = [
-  { kind: 'cmd', text: 'perf stat renderer' },
-  { kind: 'out', text: 'Frame time reduced from 18.4ms → 5.2ms' },
-  { kind: 'cmd', text: 'cargo build --release' },
-  { kind: 'out', text: 'Binary size: 412KB' },
-  { kind: 'cmd', text: 'system status' },
-  { kind: 'out', text: 'ESP32 telemetry pipeline active' },
+  { kind: 'cmd', text: 'cat /etc/profile' },
+  { kind: 'out', text: 'AGH CS (Embedded) · AGH Space Systems [Rover Team]' },
+  { kind: 'cmd', text: 'ls ~/stack' },
+  { kind: 'out', text: 'cpp/  rust/  python/  rp2040/  esp32/  ml/' },
+  { kind: 'cmd', text: 'echo $LEARNING' },
+  { kind: 'out', text: 'Machine Learning & Neural Networks' },
   { kind: 'cmd', text: 'echo $STATUS' },
   { kind: 'out', text: '[✓] Open to new opportunities', success: true },
 ]
@@ -74,7 +74,7 @@ function useTerminal() {
   return { lines, busy }
 }
 
-const PILL_TAGS = ['C++', 'Rust', 'Python', 'Firmware', 'Games', 'Software']
+const PILL_TAGS = ['C++', 'Rust', 'Python', 'Embedded', 'Firmware', 'AI / ML']
 
 export default function Hero() {
   const { lines, busy } = useTerminal()
@@ -178,8 +178,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.42 }}
           >
-            <strong>Systems & Embedded Developer</strong> from Poland.
-            Specializing in embedded systems, graphics programming, and performance-critical software using C++ and Rust.
+            <strong>Embedded &amp; Software Developer</strong> studying Computer Science for Embedded Systems at AGH and working on rover electronics &amp; firmware at <strong>AGH Space Systems</strong>. Mostly C++, Rust, and Python, with a growing focus on AI and ML.
           </motion.p>
 
           <motion.div

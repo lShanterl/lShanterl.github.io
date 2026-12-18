@@ -1,8 +1,6 @@
-@import url('../variables.css');
-
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100svh - 58px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -25,14 +23,12 @@
   height: clamp(350px, 40vw, 600px);
   background: radial-gradient(circle, rgba(255, 122, 26, 0.14) 0%, transparent 70%);
   top: -5%; left: -5%;
-  animation: blobFloat 12s ease-in-out infinite;
 }
 .hero-blob-2 {
   width: clamp(300px, 30vw, 500px);
   height: clamp(300px, 30vw, 500px);
   background: radial-gradient(circle, rgba(45, 212, 191, 0.1) 0%, transparent 70%);
   bottom: 8%; right: 8%;
-  animation: blobFloat2 15s ease-in-out infinite;
 }
 
 .hero-inner {
@@ -186,7 +182,7 @@
 }
 .terminal-dot.red    { background: #EF4444; }
 .terminal-dot.yellow { background: #F59E0B; }
-.terminal-dot.green  { background: #10B981; }
+.terminal-dot.green  { background: var(--green); }
 .terminal-path {
   margin-left: auto;
   font-family: var(--font-mono);

@@ -4,16 +4,41 @@ import { useRef, useEffect, useState } from 'react'
 import type { Variants } from 'framer-motion'
 
 const STATS = [
-  { value: '5+',   label: 'years_of_coding',          suffix: '+', num: 5   },
-  { value: '0',    label: 'undefined_behavior',       suffix: '',  num: 0   },
-  { value: '50k+', label: 'lines_of_code_debugged',   suffix: 'k+',num: 50  },
-  { value: '10+',  label: 'personal_projects',        suffix: '+', num: 10  },
-  { value: '∞',    label: 'curiosity.level',          suffix: '∞', num: -1  },
+  { value: '5+',   label: 'years_of_coding',    suffix: '+', num: 5  },
+  { value: '0',    label: 'undefined_behavior', suffix: '',  num: 0  },
+  { value: '3',    label: 'tech_internships',   suffix: '',  num: 3  },
+  { value: '10+',  label: 'shipped_projects',   suffix: '+', num: 10 },
+  { value: '∞',    label: 'curiosity.level',    suffix: '∞', num: -1 },
 ]
 
 const INTERESTS = [
-  'Embedded Systems', 'Game Dev', "3D Graphics",
-  'Volleyball', 'Science', "Space"
+  'Embedded Systems', 'AI & Machine Learning', 'Space & Robotics',
+  'Systems Programming', '3D Graphics', 'Volleyball'
+]
+
+interface EducationItemData {
+  id: string
+  school: string
+  degree: string
+  duration: string
+  meta: string
+}
+
+const EDUCATION: EducationItemData[] = [
+  {
+    id: 'agh',
+    school: 'AGH University of Krakow',
+    degree: 'B.Sc. Computer Science for Embedded Systems',
+    duration: '2026 - Present',
+    meta: 'Member of AGH Space Systems (Rover Team)',
+  },
+  {
+    id: 'szybinski',
+    school: 'Władysław Szybiński School Complex, Cieszyn',
+    degree: 'Programming Technician (INF.03 & INF.04)',
+    duration: '2021 - 2026',
+    meta: '97% vocational exam · 86% extended CS Matura',
+  },
 ]
 
 interface Job {
@@ -26,39 +51,51 @@ interface Job {
 }
 
 const EXPERIENCES: Job[] = [
-    {
+  {
     id: 'agh-space-systems',
-    role: 'Embedded Systems Engineer',
+    role: 'Rover Team - Electronics & Firmware',
     firm: 'AGH Space Systems',
-    duration: 'November 2026 - Currently',
+    duration: 'Nov 2026 - Present',
     startDate: '2026-11',
     description: (
       <>
-        Engineering space systems solutions for the rover team.
+        Designing and developing electronics and embedded firmware for the AGH Space Systems rover.
       </>
     )
   },
   {
     id: 'dt-poland',
     role: 'Software & QA Intern',
-    firm: 'Digital Technology Poland',
-    duration: 'March 2025 - April 2025',
+    firm: 'Digital Technology Poland (DTP)',
+    duration: 'Mar 2025 - Apr 2025',
     startDate: '2025-03',
     description: (
       <>
-        Engineered Digital Twin solutions for the industrial energy sector. Automated end-to-end testing pipelines using <strong>Playwright</strong> and architected robust hardware data flows, focusing heavily on system regression metrics and fault-tolerant architectures.
+        Redesigned the E2E test architecture by migrating <strong>250 tests</strong> from Cypress to <strong>Playwright</strong> with multithreaded execution, cutting full-day cycles down to a few dozen minutes. Optimized Digital Twin data flows by an average of <strong>70%</strong> and built a regression suite to catch inconsistencies before release.
       </>
     )
   },
   {
     id: 'zzoz-hospital',
     role: 'Mobile App Developer Intern',
-    firm: 'Zespół Zakładów Opieki Zdrowotnej',
+    firm: 'Healthcare Facilities Team in Cieszyn',
     duration: 'May 2024 - Jun 2024',
     startDate: '2024-05',
     description: (
       <>
-        Architected and deployed a custom mobile application from scratch to digitalize medical equipment tracking at a local hospital. Conducted user-centric interviews with healthcare staff to optimize UX, eliminating data-entry bottlenecks and ensuring high-performance querying across thousands of inventory items.
+        Built a <strong>Kotlin</strong> Android app for tracking hundreds of medical devices, replacing outdated barcode scanners and manual Excel entry. Gathered requirements directly from hospital staff, cutting per-item registration time from <strong>~1 minute to a few seconds</strong>.
+      </>
+    )
+  },
+  {
+    id: 'vitalis-erasmus',
+    role: 'IT & Software Intern',
+    firm: 'VITALIS (Erasmus+ International Internship, Germany)',
+    duration: 'Mar 2024',
+    startDate: '2024-03',
+    description: (
+      <>
+        Planned, deployed, and optimized company IT infrastructure (OS, networks, servers), designed a <strong>SmartHome</strong> network and websites, and collaborated on software development and testing within an international English-speaking team.
       </>
     )
   }
@@ -90,15 +127,17 @@ function useCountUp(num: number, active: boolean, duration = 1400) {
   useEffect(() => {
     if (!active || num <= 0) return
     const startTime = performance.now()
+    let rafId = 0
     const tick = (now: number) => {
       const t = Math.min((now - startTime) / duration, 1)
       // ease-out cubic
       const eased = 1 - Math.pow(1 - t, 3)
       setDisplay(Math.floor(eased * num))
-      if (t < 1) requestAnimationFrame(tick)
+      if (t < 1) rafId = requestAnimationFrame(tick)
       else setDisplay(num)
     }
-    requestAnimationFrame(tick)
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
   }, [num, active, duration])
   return display
 }
@@ -177,21 +216,77 @@ export default function About() {
         </div>
 
         <div className="about-text-grid">
-          <motion.div
-            className="about-card"
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            custom={0.05}
-            whileHover={{ borderColor: 'rgba(255, 160, 87, 0.35)', transition: { duration: 0.2 } }}
-          >
-            <p className="card-comment-tag">/** approach **/</p>
-            <p className="card-body-text">
-              I choose to work on complex optimization problems where efficiency isn't just a bonus, but a strict requirement.
-              My goal is always to build clean, predictable software with a deep understanding of the underlying hardware, preferring direct control over layered abstractions.
-            </p>
-          </motion.div>
+          <div className="about-top-row">
+            <motion.div
+              className="about-card"
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-60px' }}
+              custom={0.05}
+              whileHover={{ borderColor: 'rgba(255, 160, 87, 0.35)', transition: { duration: 0.2 } }}
+            >
+              <p className="card-comment-tag">/** approach **/</p>
+              <p className="card-body-text">
+                I choose to work on complex optimization problems where efficiency isn&apos;t just a bonus, but a strict requirement.
+                My goal is always to build clean, predictable software with a deep understanding of the underlying hardware, preferring direct control over layered abstractions.
+              </p>
+
+              <div className="approach-interests">
+                <p className="card-comment-tag">/** core interests **/</p>
+                <motion.div
+                  className="interests-pill-box"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } } }}
+                >
+                  {INTERESTS.map(tag => (
+                    <motion.span
+                      className="interest-pill"
+                      key={tag}
+                      variants={{
+                        hidden: { opacity: 0, scale: 0.8, y: 8 },
+                        visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 350, damping: 20 } }
+                      }}
+                      whileHover={{
+                        borderColor: 'rgba(255, 160, 87, 0.5)',
+                        color: 'var(--purple-light)',
+                        scale: 1.05,
+                        transition: { duration: 0.15 }
+                      }}
+                    >
+                      {tag}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="about-card"
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-60px' }}
+              custom={0.1}
+              whileHover={{ borderColor: 'rgba(255, 160, 87, 0.35)', transition: { duration: 0.2 } }}
+            >
+              <p className="card-comment-tag">/** education **/</p>
+              <div className="education-list">
+                {EDUCATION.map(edu => (
+                  <div className="education-item" key={edu.id}>
+                    <div className="edu-header">
+                      <span className="edu-school">{edu.school}</span>
+                      <span className="edu-duration">{edu.duration}</span>
+                    </div>
+                    <p className="edu-degree">{edu.degree}</p>
+                    <p className="edu-meta">{edu.meta}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             className="about-card"
@@ -208,44 +303,6 @@ export default function About() {
                 <ExperienceItem key={job.id} job={job} index={index} />
               ))}
             </div>
-          </motion.div>
-
-          <motion.div
-            className="about-card"
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            custom={0.25}
-            whileHover={{ borderColor: 'rgba(255, 160, 87, 0.35)', transition: { duration: 0.2 } }}
-          >
-            <p className="card-comment-tag">/** core interests **/</p>
-            <motion.div
-              className="interests-pill-box"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.3 } } }}
-            >
-              {INTERESTS.map(tag => (
-                <motion.span
-                  className="interest-pill"
-                  key={tag}
-                  variants={{
-                    hidden: { opacity: 0, scale: 0.8, y: 8 },
-                    visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 350, damping: 20 } }
-                  }}
-                  whileHover={{ 
-                    borderColor: 'rgba(255, 160, 87, 0.5)', 
-                    color: 'var(--purple-light)',
-                    scale: 1.05,
-                    transition: { duration: 0.15 }
-                  }}
-                >
-                  {tag}
-                </motion.span>
-              ))}
-            </motion.div>
           </motion.div>
         </div>
       </div>
