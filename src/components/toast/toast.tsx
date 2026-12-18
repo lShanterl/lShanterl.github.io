@@ -17,7 +17,7 @@ export default function Toast() {
   }, []);
 
   useEffect(() => {
-    const handler = (e: any) => addToast(e.detail);
+    const handler = (e: Event) => addToast((e as CustomEvent<string>).detail);
     window.addEventListener('toast_notify', handler);
     return () => window.removeEventListener('toast_notify', handler);
   }, [addToast]);

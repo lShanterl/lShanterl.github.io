@@ -4,48 +4,50 @@ const INK_SELECTOR = [
   'a', 'button', 'input', 'textarea', 'select', 'label',
 ].join(', ')
 
-export function useInkSpot(dotRef: RefObject<HTMLDivElement | null>, ringRef: RefObject<HTMLDivElement | null>) {
+export function useInkSpot(
+  dotRef: RefObject<HTMLDivElement | null>,
+  ringRef: RefObject<HTMLDivElement | null>
+) {
   useEffect(() => {
     if (!window.matchMedia('(pointer:fine)').matches) return
 
-    const listeners: Array<{
-      el: HTMLElement
-      enter: () => void
-      leave: () => void
-    }> = []
+    let activeTarget: HTMLElement | null = null
 
-    document.querySelectorAll<HTMLElement>(INK_SELECTOR).forEach(el => {
-      const enter = () => {
-        if (dotRef.current) {
-          //dotRef.current.classList.add('is-hidden')
-          dotRef.current?.classList.add('dot-active')
-        }
-        if (ringRef.current) {
-          ringRef.current.classList.add('ring-active')
-        }
-        el.classList.add('is-cursor-hovered')
+    const setHoverState = (hovered: boolean, target: HTMLElement | null) => {
+      if (dotRef.current) {
+        dotRef.current.classList.toggle('dot-active', hovered)
       }
-
-      const leave = () => {
-        if (dotRef.current) {
-          dotRef.current.classList.remove('dot-active')
-        }
-        if (ringRef.current) {
-          ringRef.current.classList.remove('ring-active')
-        }
-        el.classList.remove('is-cursor-hovered')
+      if (ringRef.current) {
+        ringRef.current.classList.toggle('ring-active', hovered)
       }
+      if (target) {
+        target.classList.toggle('is-cursor-hovered', hovered)
+      }
+    }
 
-      el.addEventListener('mouseenter', enter)
-      el.addEventListener('mouseleave', leave)
-      listeners.push({ el, enter, leave })
-    })
+    const onMouseOver = (e: MouseEvent) => {
+      const target = (e.target as Element | null)?.closest<HTMLElement>(INK_SELECTOR) ?? null
+      if (!target || target === activeTarget) return
+      if (activeTarget) activeTarget.classList.remove('is-cursor-hovered')
+      activeTarget = target
+      setHoverState(true, target)
+    }
+
+    const onMouseOut = (e: MouseEvent) => {
+      if (!activeTarget) return
+      const related = (e.relatedTarget as Element | null)?.closest<HTMLElement>(INK_SELECTOR) ?? null
+      if (related) return
+      setHoverState(false, activeTarget)
+      activeTarget = null
+    }
+
+    document.addEventListener('mouseover', onMouseOver)
+    document.addEventListener('mouseout', onMouseOut)
 
     return () => {
-      listeners.forEach(({ el, enter, leave }) => {
-        el.removeEventListener('mouseenter', enter)
-        el.removeEventListener('mouseleave', leave)
-      })
+      document.removeEventListener('mouseover', onMouseOver)
+      document.removeEventListener('mouseout', onMouseOut)
+      if (activeTarget) setHoverState(false, activeTarget)
     }
   }, [dotRef, ringRef])
 }

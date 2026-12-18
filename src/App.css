@@ -5,8 +5,10 @@
   padding: 0;
   box-sizing: border-box;
 }
-*{
-  cursor: none;
+@media (pointer: fine) {
+  * {
+    cursor: none;
+  }
 }
 
 html {
@@ -27,22 +29,25 @@ body {
 
 .cursor-dot {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 8px;
   height: 8px;
   background: var(--purple-light);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
+  translate: -100px -100px;
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
-  will-change: left, top;
+  will-change: translate, transform;
   backface-visibility: hidden;
 }
 
 .cursor-dot.is-hidden {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.2);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.1s ease, transform 0.1s ease;
 }
 .cursor-disabled {
   display: none;
@@ -50,28 +55,31 @@ body {
 
 .cursor-ring {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 32px;
   height: 32px;
   border: 2px solid rgba(255, 160, 87, 0.4);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
+  translate: -100px -100px;
   transform: translate(-50%, -50%);
-  transition: 
-  left 0.1s cubic-bezier(0.25, 1, 0.5, 1),
-  top 0.1s cubic-bezier(0.25, 1, 0.5, 1),
-  width 0.2s cubic-bezier(0.25, 1, 0.5, 1),
-  height 0.2s cubic-bezier(0.25, 1, 0.5, 1),
-  border-radius 0.2s ease,
-  border-color 0.15s ease;
-  will-change: left, top, width, height;  will-change: left, top, transform;
+  transition:
+    width 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease,
+    box-shadow 0.12s ease;
+  will-change: translate, width, height;
   backface-visibility: hidden;
 }
 
 .cursor-dot.dot-active {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.1s ease, transform 0.1s ease;
 }
 
 .cursor-ring.ring-active {
@@ -145,7 +153,7 @@ body::after {
 .section-wrapper {
   position: relative;
   z-index: 2;
-  padding: clamp(80px, 10vh, 140px) clamp(24px, 5vw, 80px);
+  padding: clamp(56px, 7vh, 96px) clamp(24px, 5vw, 80px);
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -161,7 +169,7 @@ body::after {
 
 .section-centered-header {
   text-align: center;
-  margin-bottom: clamp(40px, 8vw, 80px); 
+  margin-bottom: clamp(28px, 4vw, 48px); 
 }
 
 .section-display-title {

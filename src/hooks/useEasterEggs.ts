@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useSecretCode } from './useKonami'
 import { showToast } from './useToast'
 import { triggerBSOD } from './useBsod'
 
@@ -67,6 +66,7 @@ function useTypeAnywhere() {
     const maxBuffer = Math.max(...keys.map(k => k.length))
 
     const handler = (e: KeyboardEvent) => {
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return
       const isInput = e.target instanceof HTMLInputElement 
         || e.target instanceof HTMLTextAreaElement
       if (isInput) return
@@ -83,8 +83,8 @@ function useTypeAnywhere() {
       }
     }
 
-    window.addEventListener('keypress', handler)
-    return () => window.removeEventListener('keypress', handler)
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
   }, [])
 }
 
@@ -92,9 +92,4 @@ export function useEasterEggs() {
   useRageClick()
   useMidnightFavicon()
   useTypeAnywhere()
-
-  useSecretCode('rust', () => {
-    const isActive = document.body.classList.toggle('rust-mode')
-    showToast(`rust mode ${isActive ? 'activated 🦀' : 'deactivated'}`)
-  })
 }
